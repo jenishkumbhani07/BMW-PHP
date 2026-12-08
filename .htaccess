@@ -1,0 +1,17 @@
+# Disable directory listing
+Options -Indexes
+
+# Block access to sensitive files
+<FilesMatch "\.(sql|log|ini|bak|env)$">
+    Require all denied
+</FilesMatch>
+
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Block direct HTTP access to config/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config(/.*)?$ - [F,L]
+</IfModule>
